@@ -1,0 +1,81 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: LoginPage()));
+}
+
+class LoginPage extends StatefulWidget {
+  @override
+  _LoginPageState createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  TextEditingController campousuario = TextEditingController();
+  TextEditingController campocontra = TextEditingController();
+
+  String mensaje = '';
+
+  void validardatos() {
+    String usuario = campousuario.text;
+    String contrasena = campocontra.text;
+
+    if (usuario.isEmpty || contrasena.isEmpty) {
+      setState(() {
+        mensaje = 'Ingrese usuario y contraseña';
+      });
+    } else if (usuario != 'HOLA') {
+      setState(() {
+        mensaje = 'Usuario incorrecto';
+      });
+    } else if (contrasena != 'CHAU') {
+      setState(() {
+        mensaje = 'Contraseña incorrecta';
+      });
+    } else {
+      setState(() {
+        mensaje = 'Bienvenido';
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('USUARIO:', style: TextStyle(fontSize: 18)),
+            SizedBox(height: 6),
+            SizedBox(
+              width: 250,
+              child: TextField(
+                controller: campousuario,
+                textAlign: TextAlign.center,
+                decoration: InputDecoration(),
+              ),
+            ),
+            SizedBox(height: 40), 
+            Text('CONTRASEÑA:', style: TextStyle(fontSize: 18)),
+            SizedBox(height: 6),
+            SizedBox(
+              width: 250,
+              child: TextField(
+                controller: campocontra,
+                textAlign: TextAlign.center,
+                decoration: InputDecoration(),
+              ),
+            ),
+            SizedBox(height: 40),
+            ElevatedButton(
+              onPressed: validardatos,
+              child: Text('Entrar'),
+            ),
+            SizedBox(height: 16), 
+            Text(mensaje, style: TextStyle(color: Colors.black)),
+          ],
+        ),
+      ),
+    );
+  }
+}
